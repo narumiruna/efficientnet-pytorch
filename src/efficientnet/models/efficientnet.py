@@ -147,7 +147,6 @@ def _round_repeats(repeats, depth_mult):
     return int(math.ceil(depth_mult * repeats))
 
 
-@mlconfig.register
 class EfficientNet(nn.Module):
     def __init__(
         self, width_mult: float = 1.0, depth_mult: float = 1.0, dropout_rate: float = 0.2, num_classes: int = 1000
@@ -218,6 +217,9 @@ class EfficientNet(nn.Module):
         x = x.mean([2, 3])
         x = self.classifier(x)
         return x
+
+
+mlconfig.register(EfficientNet)
 
 
 def _efficientnet(arch, pretrained, progress, **kwargs):
