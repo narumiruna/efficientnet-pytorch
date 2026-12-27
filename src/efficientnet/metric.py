@@ -23,7 +23,7 @@ class Accuracy:
 
     def update(self, outputs: Tensor, targets: Tensor) -> None:
         _, preds = outputs.max(1)
-        self.correct += (preds == targets).sum().item()
+        self.correct += int((preds == targets).sum().item())
         self.total += targets.size(0)
 
     def compute(self) -> float:

@@ -13,7 +13,6 @@ from .metric import MeanMetric
 from .models import EfficientNet
 
 
-@mlconfig.register
 class Trainer:
     def __init__(
         self,
@@ -125,3 +124,6 @@ class Trainer:
 
         self.epoch = checkpoint["epoch"] + 1
         self.best_acc = checkpoint["best_acc"]
+
+
+mlconfig.register(Trainer)

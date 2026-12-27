@@ -5,6 +5,7 @@ import torch
 from torch import distributed
 from torch import nn
 
+from efficientnet.trainer import Trainer
 from efficientnet.utils import distributed_is_initialized
 
 
@@ -45,7 +46,7 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() and not args.no_cuda else "cpu")
 
-    model = mlconfig.instantiate(config.model)
+    model = mlconfig.instantiate_as(config.model, nn.Module)
     if distributed_is_initialized():
         model.to(device)
         model = nn.parallel.DistributedDataParallel(model)
@@ -59,8 +60,9 @@ def main():
     train_loader = mlconfig.instantiate(config.dataset, train=True)
     valid_loader = mlconfig.instantiate(config.dataset, train=False)
 
-    trainer = mlconfig.instantiate(
+    trainer = mlconfig.instantiate_as(
         config.trainer,
+        Trainer,
         model=model,
         optimizer=optimizer,
         train_loader=train_loader,

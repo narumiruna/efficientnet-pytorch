@@ -33,7 +33,6 @@ class PadCenterCrop:
         return crop_img.resize([self.size, self.size], self.interpolation)
 
 
-@mlconfig.register
 class ImageNetDataLoader(DataLoader):
     def __init__(self, root: str, image_size: int, train: bool, batch_size: int, **kwargs) -> None:
         normalize = transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
@@ -66,3 +65,6 @@ class ImageNetDataLoader(DataLoader):
             sampler = DistributedSampler(dataset)
 
         super().__init__(dataset, batch_size=batch_size, shuffle=(sampler is None), sampler=sampler, **kwargs)
+
+
+mlconfig.register(ImageNetDataLoader)
